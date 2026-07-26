@@ -1,0 +1,906 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Joy — เริ่มต้นใหม่ได้เสมอ</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Prompt:wght@400;500;600;700&family=Sarabun:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --primary:#5B8DEF;
+    --primary-deep:#4874D6;
+    --mint:#8FD3C1;
+    --bg:#F8FAFC;
+    --success:#4ADE80;
+    --warning:#FBBF24;
+    --ink:#2D3748;
+    --ink-soft:#64748B;
+    --card:#FFFFFF;
+    --border:#E6ECF5;
+    --shadow: 0 10px 30px rgba(91,141,239,0.10);
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:var(--bg);
+    color:var(--ink);
+    font-family:'Sarabun', sans-serif;
+    font-weight:400;
+    line-height:1.7;
+    -webkit-font-smoothing:antialiased;
+  }
+  h1,h2,h3,.brand,.btn,.eyebrow{font-family:'Prompt', sans-serif;}
+  h1,h2,h3{font-weight:600; margin:0; color:var(--ink);}
+  a{color:inherit;}
+  img{max-width:100%; display:block;}
+  .wrap{max-width:1080px; margin:0 auto; padding:0 24px;}
+  .wrap-wide{max-width:1320px;}
+  section{padding:72px 0;}
+
+  /* ---------- Nav ---------- */
+  /* ---------- Quitline banner ---------- */
+  .quitline-banner{
+    background:linear-gradient(90deg, #EAF1FF, #EFFBF6);
+    border-bottom:1px solid var(--border);
+    text-align:center;
+    padding:9px 16px;
+    font-size:13.5px;
+    color:var(--primary-deep);
+  }
+  .quitline-banner a{
+    color:var(--primary-deep);
+    font-weight:700;
+    text-decoration:none;
+    border-bottom:1.5px solid rgba(72,116,214,0.35);
+    padding-bottom:1px;
+  }
+  .quitline-banner a:hover{border-color:var(--primary-deep);}
+  .quitline-banner .sep{margin:0 8px; color:var(--border);}
+
+  header.nav{
+    position:sticky; top:0; z-index:50;
+    backdrop-filter:blur(10px);
+    background:rgba(248,250,252,0.85);
+    border-bottom:1px solid var(--border);
+  }
+  .nav-inner{
+    max-width:1080px; margin:0 auto; padding:14px 24px;
+    display:flex; align-items:center; justify-content:space-between;
+  }
+  .brand{font-weight:700; font-size:22px; color:var(--primary-deep); display:flex; align-items:center; gap:8px;}
+  .brand .dot{width:10px; height:10px; border-radius:50%; background:var(--mint); display:inline-block;}
+  .nav-cta{
+    background:var(--primary); color:#fff; border:none; padding:10px 20px;
+    border-radius:999px; font-size:14px; font-weight:600; cursor:pointer;
+    box-shadow:0 6px 16px rgba(91,141,239,0.28);
+  }
+
+  /* ---------- Hero ---------- */
+  .hero{padding:64px 0 40px;}
+  .hero-inner{display:flex; flex-direction:column; gap:28px; align-items:flex-start;}
+  .eyebrow{
+    display:inline-flex; align-items:center; gap:8px;
+    background:#EAF1FF; color:var(--primary-deep); font-weight:500; font-size:14px;
+    padding:8px 16px; border-radius:999px;
+  }
+  .hero h1{font-size:clamp(30px,5vw,48px); line-height:1.35; max-width:720px;}
+  .hero h1 .soft{color:var(--primary-deep);}
+  .hero p.lead{font-size:18px; color:var(--ink-soft); max-width:560px;}
+  .hero-actions{display:flex; gap:14px; flex-wrap:wrap;}
+  .btn{
+    font-weight:600; font-size:16px; border-radius:16px; padding:16px 26px;
+    border:none; cursor:pointer; min-height:52px; display:inline-flex; align-items:center; gap:10px;
+    transition:transform .15s ease, box-shadow .15s ease;
+  }
+  .btn:active{transform:scale(0.97);}
+  .btn-primary{background:var(--primary); color:#fff; box-shadow:0 10px 24px rgba(91,141,239,0.30);}
+  .btn-primary:hover{background:var(--primary-deep);}
+  .btn-ghost{background:#fff; color:var(--primary-deep); border:1.5px solid var(--border);}
+  .btn-ghost:hover{border-color:var(--primary);}
+  .quote-badge{
+    margin-top:8px; font-size:15px; color:var(--ink-soft); font-style:italic;
+    border-left:3px solid var(--mint); padding-left:14px;
+  }
+
+  /* ---------- Garden of Hope (signature) ---------- */
+  .garden-section{padding-top:8px;}
+  .garden-card{
+    background:linear-gradient(180deg,#ffffff, #F5FAFF);
+    border:1px solid var(--border);
+    border-radius:28px;
+    padding:32px;
+    box-shadow:var(--shadow);
+    text-align:center;
+  }
+  .garden-card h2{font-size:26px; margin-bottom:6px;}
+  .garden-card p.sub{color:var(--ink-soft); margin:0 auto 22px; font-size:15px; max-width:520px;}
+  #garden-canvas-container{
+    position:relative;
+    display:flex; justify-content:center;
+    border-radius:22px;
+    overflow:hidden;
+    box-shadow:
+      inset 0 0 0 1px rgba(91,141,239,0.10),
+      0 14px 34px rgba(91,141,239,0.14);
+  }
+  canvas#garden-canvas{
+    touch-action:none;
+    max-width:100%;
+    display:block;
+    cursor:crosshair;
+  }
+  #garden-prompt{
+    position:absolute; inset:0;
+    display:flex; flex-direction:column; align-items:center; justify-content:center; gap:8px;
+    pointer-events:none;
+    font-family:'Sarabun'; font-size:14.5px; font-weight:500; color:var(--primary-deep);
+    background:rgba(248,250,252,0.18);
+    transition:opacity 0.6s ease;
+  }
+  #garden-prompt.hidden{opacity:0;}
+  .garden-prompt-icon{
+    font-size:26px;
+    animation:prompt-bob 2.2s ease-in-out infinite;
+  }
+  @keyframes prompt-bob{
+    0%,100%{transform:translateY(0);}
+    50%{transform:translateY(-6px);}
+  }
+  .garden-actions{
+    margin-top:14px; display:flex; justify-content:center; gap:10px; flex-wrap:wrap;
+  }
+  .garden-clear{
+    background:none; border:1.5px solid var(--border); color:var(--ink-soft);
+    font-family:'Sarabun'; font-size:13px; padding:8px 16px; border-radius:999px; cursor:pointer;
+  }
+  .garden-clear:hover{border-color:var(--mint); color:var(--ink);}
+  .garden-hint{
+    margin-top:16px; font-size:14px; color:var(--ink-soft);
+    display:flex; align-items:center; justify-content:center; gap:8px;
+  }
+  .breathing-dot{
+    width:9px; height:9px; border-radius:50%; background:var(--mint);
+    animation:breathe 4s ease-in-out infinite;
+  }
+  @keyframes breathe{
+    0%,100%{transform:scale(1); opacity:0.6;}
+    50%{transform:scale(1.6); opacity:1;}
+  }
+
+  /* ---------- Section heading pattern ---------- */
+  .section-head{max-width:600px; margin:0 auto 40px; text-align:center;}
+  .section-head .eyebrow{margin-bottom:14px;}
+  .section-head h2{font-size:clamp(24px,4vw,32px);}
+  .section-head p{color:var(--ink-soft); font-size:16px; margin-top:10px;}
+
+  /* ---------- Primary action cards ---------- */
+  .action-grid{
+    display:grid; grid-template-columns:repeat(3, 1fr); gap:20px;
+  }
+  .action-card{
+    background:var(--card); border:1px solid var(--border); border-radius:22px;
+    padding:26px; box-shadow:var(--shadow); cursor:pointer;
+    transition:transform .18s ease, box-shadow .18s ease;
+    display:flex; flex-direction:column; gap:14px; text-align:left;
+  }
+  .action-card:hover{transform:translateY(-4px); box-shadow:0 16px 34px rgba(91,141,239,0.16);}
+  .icon-badge{
+    width:52px; height:52px; border-radius:16px;
+    display:flex; align-items:center; justify-content:center;
+    background:#EAF1FF;
+  }
+  .icon-badge svg{width:26px; height:26px; stroke:var(--primary-deep);}
+  .action-card.urgent .icon-badge{background:#FFF3E0;}
+  .action-card.urgent .icon-badge svg{stroke:#E08A2D;}
+  .action-card h3{font-size:18px;}
+  .action-card p{color:var(--ink-soft); font-size:14.5px; margin:0;}
+  .action-card .tap-label{
+    margin-top:auto; font-size:13.5px; font-weight:600; color:var(--primary-deep);
+    display:flex; align-items:center; gap:6px;
+  }
+
+  /* ---------- Secondary feature strip ---------- */
+  .feature-strip{
+    display:grid; grid-template-columns:repeat(4,1fr); gap:18px;
+  }
+  .feature-mini{
+    background:#fff; border:1px solid var(--border); border-radius:18px; padding:20px;
+    text-align:center;
+  }
+  .feature-mini .icon-badge{margin:0 auto 12px; width:44px; height:44px; border-radius:14px; background:#EFFBF6;}
+  .feature-mini .icon-badge svg{width:22px; height:22px; stroke:#3FAE8C;}
+  .feature-mini h3{font-size:15.5px; margin-bottom:6px;}
+  .feature-mini p{font-size:13.5px; color:var(--ink-soft); margin:0;}
+
+  /* ---------- Story / testimonial ---------- */
+  .story-section{background:linear-gradient(180deg,#EAF1FF 0%, var(--bg) 100%); border-radius:32px;}
+  .story-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:20px;}
+  .story-card{
+    background:#fff; border-radius:20px; padding:24px; border:1px solid var(--border);
+  }
+  .story-quote{font-size:15px; color:var(--ink); margin-bottom:14px;}
+  .story-who{font-size:13.5px; color:var(--ink-soft); font-weight:600;}
+  .story-tag{
+    display:inline-block; font-size:12px; color:var(--primary-deep); background:#EAF1FF;
+    padding:4px 10px; border-radius:999px; margin-bottom:12px;
+  }
+
+  /* ---------- Progress preview ---------- */
+  .progress-wrap{
+    display:flex; align-items:center; gap:36px; flex-wrap:wrap;
+    background:#fff; border:1px solid var(--border); border-radius:26px; padding:32px; box-shadow:var(--shadow);
+  }
+  .progress-ring{position:relative; width:140px; height:140px; flex-shrink:0;}
+  .progress-ring svg{transform:rotate(-90deg);}
+  .progress-ring .center{
+    position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center;
+  }
+  .progress-ring .num{font-family:'Prompt'; font-weight:700; font-size:28px; color:var(--primary-deep);}
+  .progress-ring .label{font-size:12px; color:var(--ink-soft);}
+  .progress-copy h3{font-size:19px; margin-bottom:8px;}
+  .progress-copy p{color:var(--ink-soft); font-size:15px; max-width:420px;}
+  .streak-chip{
+    display:inline-flex; align-items:center; gap:6px; background:#EFFBF6; color:#3FAE8C;
+    font-size:13px; font-weight:600; padding:6px 12px; border-radius:999px; margin-top:10px;
+  }
+
+  /* ---------- Footer CTA ---------- */
+  .footer-cta{
+    text-align:center; background:var(--primary); border-radius:32px; padding:56px 32px; color:#fff;
+  }
+  .footer-cta h2{color:#fff; font-size:clamp(22px,4vw,30px); max-width:560px; margin:0 auto 14px;}
+  .footer-cta p{color:#EAF1FF; max-width:480px; margin:0 auto 26px; font-size:16px;}
+  .footer-cta .btn-primary{background:#fff; color:var(--primary-deep);}
+  .footer-cta .btn-primary:hover{background:#F2F6FF;}
+  footer.site-footer{padding:32px 0; text-align:center; color:var(--ink-soft); font-size:13px;}
+
+  /* ---------- Emergency overlay ---------- */
+  .overlay{
+    position:fixed; inset:0; background:rgba(45,55,72,0.45); backdrop-filter:blur(3px);
+    display:none; align-items:center; justify-content:center; z-index:100; padding:20px;
+  }
+  .overlay.show{display:flex;}
+  .overlay-card{
+    background:#fff; border-radius:28px; padding:36px 30px; max-width:380px; width:100%; text-align:center;
+    box-shadow:0 30px 60px rgba(0,0,0,0.2);
+  }
+  .breath-circle{
+    width:120px; height:120px; margin:24px auto; border-radius:50%;
+    background:radial-gradient(circle at 30% 30%, #A9C7FF, var(--primary));
+    animation:breathe-big 6s ease-in-out infinite;
+  }
+  @keyframes breathe-big{
+    0%,100%{transform:scale(0.8);}
+    50%{transform:scale(1.15);}
+  }
+  .overlay-card h3{font-size:20px; margin-bottom:8px;}
+  .overlay-card p{color:var(--ink-soft); font-size:15px;}
+  .overlay-close{
+    margin-top:20px; background:none; border:none; color:var(--primary-deep); font-weight:600; cursor:pointer; font-size:14px;
+  }
+
+  /* ---------- Mood check-in ---------- */
+  .mood-row{display:flex; gap:10px; justify-content:center; flex-wrap:wrap; margin-top:18px;}
+  .mood-btn{
+    border:1.5px solid var(--border); background:#fff; border-radius:16px; padding:12px 16px;
+    font-size:14px; cursor:pointer; display:flex; flex-direction:column; align-items:center; gap:6px;
+    font-family:'Sarabun'; color:var(--ink); min-width:76px;
+  }
+  .mood-btn:hover{border-color:var(--primary);}
+  .mood-btn.active{background:#EAF1FF; border-color:var(--primary);}
+  .mood-reply{
+    margin-top:18px; background:#F5FAFF; border-radius:16px; padding:16px; font-size:14.5px;
+    color:var(--ink); max-width:420px; margin-left:auto; margin-right:auto; display:none;
+  }
+  .mood-reply.show{display:block;}
+
+  @media (max-width: 860px){
+    .action-grid{grid-template-columns:1fr;}
+    .feature-strip{grid-template-columns:repeat(2,1fr);}
+    .story-grid{grid-template-columns:1fr;}
+    .progress-wrap{flex-direction:column; text-align:center;}
+    .hero{padding:40px 0 24px;}
+    section{padding:52px 0;}
+  }
+  @media (prefers-reduced-motion: reduce){
+    *{animation-duration:0.001ms !important; animation-iteration-count:1 !important; transition-duration:0.001ms !important;}
+  }
+</style>
+</head>
+<body>
+
+<div class="quitline-banner">
+  📞 ต้องการคุยกับคนจริงตอนนี้เลยไหม? โทรฟรี <a href="tel:1600">สายเลิกบุหรี่ Quitline 1600</a>
+  <span class="sep">|</span> ให้บริการทุกวัน
+</div>
+
+<header class="nav">
+  <div class="nav-inner">
+    <div class="brand"><span class="dot"></span> Joy</div>
+    <button class="nav-cta" onclick="document.getElementById('garden').scrollIntoView({behavior:'smooth'})">พักใจสักครู่</button>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="wrap hero-inner">
+    <span class="eyebrow">🌤️ วันนี้เหนื่อยไหม? เรารู้นะ</span>
+    <h1>คุณไม่ได้เริ่มต้นใหม่<br><span class="soft">คุณกำลังเริ่มต้นด้วยประสบการณ์</span></h1>
+    <p class="lead">Joy คือเพื่อนร่วมทางสำหรับคนที่กำลังกลับมาลองเลิกบุหรี่อีกครั้ง ไม่มีการตัดสิน ไม่มีคำว่า "ล้มเหลว" มีแค่คนที่พร้อมเดินไปด้วยกัน ทีละก้าว</p>
+    <div class="hero-actions">
+      <button class="btn btn-primary" onclick="document.getElementById('actions').scrollIntoView({behavior:'smooth'})">
+        เริ่มต้นใหม่ไปด้วยกัน
+      </button>
+      <button class="btn btn-ghost" onclick="openEmergency()">
+        ฉันกำลังอยากสูบตอนนี้
+      </button>
+    </div>
+    <p class="quote-badge">"I quit once, but stress brought me back." — เสียงของคนที่เคยผ่านจุดนี้มาแล้ว</p>
+  </div>
+</section>
+
+<!-- GARDEN OF HOPE -->
+<section class="garden-section" id="garden">
+  <div class="wrap wrap-wide">
+    <div class="garden-card">
+      <h2>🌱 พื้นที่พักใจ</h2>
+      <p class="sub">ค่อยๆ เอานิ้วลากเพื่อปลูก "สวนแห่งความหวัง" ของคุณเอง — แค่หายใจและปล่อยให้มือของคุณวาด</p>
+      <div id="garden-canvas-container">
+        <canvas id="garden-canvas" width="900" height="340"></canvas>
+        <div id="garden-prompt">
+          <span class="garden-prompt-icon">🌱</span>
+          <span>แตะค้างแล้วลากเพื่อเริ่มปลูก</span>
+        </div>
+      </div>
+      <div class="garden-hint"><span class="breathing-dot"></span> หายใจเข้าช้าๆ ... หายใจออกช้าๆ</div>
+      <div class="garden-actions">
+        <button class="garden-clear" onclick="clearGarden()">🌾 เริ่มสวนใหม่</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRIMARY ACTION CARDS -->
+<section id="actions">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">แตะครั้งเดียว พร้อมช่วยทันที</span>
+      <h2>เลือกสิ่งที่คุณต้องการตอนนี้</h2>
+      <p>ไม่ต้องคิดเยอะ แค่แตะการ์ดที่ตรงกับความรู้สึกของคุณในตอนนี้</p>
+    </div>
+    <div class="action-grid">
+
+      <div class="action-card urgent" onclick="openEmergency()">
+        <div class="icon-badge">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2c2 3-1 4-1 7a3 3 0 0 0 6 0c2 2 3 5 3 7a8 8 0 1 1-16 0c0-3 2-5 3-7 1 1 1 3 2 3 1 0 1-6 3-10Z"/></svg>
+        </div>
+        <h3>ฉันกำลังอยากสูบ</h3>
+        <p>ปุ่มฉุกเฉินสำหรับตอนที่ความอยากมาแบบไม่ทันตั้งตัว มีวิธีรับมือให้ทันที</p>
+        <span class="tap-label">แตะเพื่อเริ่มหายใจ →</span>
+      </div>
+
+      <div class="action-card" onclick="document.getElementById('stress-checkin').scrollIntoView({behavior:'smooth'})">
+        <div class="icon-badge">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-4.35-9.5-8.5C.8 9.2 2.5 5 6.2 5c2 0 3.3 1.1 3.8 2 .5-.9 1.8-2 3.8-2 3.7 0 5.4 4.2 3.7 7.5C19 16.65 12 21 12 21Z"/></svg>
+        </div>
+        <h3>เช็กความเครียดของฉัน</h3>
+        <p>บอกเราว่าวันนี้เป็นยังไงบ้าง เราจะแนะนำวิธีรับมือที่เหมาะกับคุณ</p>
+        <span class="tap-label">ประเมินตอนนี้ →</span>
+      </div>
+
+      <div class="action-card">
+        <div class="icon-badge">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9 10h.01M15 10h.01M8.5 15c1 1.2 2.2 1.8 3.5 1.8s2.5-.6 3.5-1.8"/></svg>
+        </div>
+        <h3>คุยกับ AI Coach</h3>
+        <p>ผู้ช่วยที่พร้อมรับฟังตลอด 24 ชั่วโมง ไม่ตัดสิน ไม่เร่งรัด แค่รับฟังคุณ</p>
+        <span class="tap-label">เริ่มคุยเลย →</span>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- STRESS CHECK-IN INTERACTIVE -->
+<section id="stress-checkin">
+  <div class="wrap">
+    <div class="garden-card" style="text-align:center;">
+      <h2 style="font-size:22px;">วันนี้กะดึกเป็นยังไงบ้าง?</h2>
+      <p class="sub">แตะความรู้สึกที่ใกล้เคียงที่สุด แล้วเราจะอยู่ตรงนี้กับคุณ</p>
+      <div class="mood-row" id="mood-row">
+        <button class="mood-btn" data-mood="tired">😮‍💨<span>เหนื่อยมาก</span></button>
+        <button class="mood-btn" data-mood="stressed">😣<span>เครียด</span></button>
+        <button class="mood-btn" data-mood="okay">🙂<span>พอไหว</span></button>
+        <button class="mood-btn" data-mood="good">😊<span>วันนี้ดี</span></button>
+      </div>
+      <div class="mood-reply" id="mood-reply"></div>
+    </div>
+  </div>
+</section>
+
+<!-- SECONDARY FEATURES -->
+<section>
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">เครื่องมือที่อยู่เคียงข้างคุณ</span>
+      <h2>ทุกก้าวเล็กๆ ถูกเก็บไว้ ไม่มีอะไรสูญเปล่า</h2>
+    </div>
+    <div class="feature-strip">
+      <div class="feature-mini">
+        <div class="icon-badge"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 4h9l3 3v13H6z"/><path d="M9 9h6M9 13h6M9 17h3"/></svg></div>
+        <h3>Relapse Journal</h3>
+        <p>บันทึกเพื่อเรียนรู้จากสิ่งที่เกิดขึ้น ไม่ใช่บันทึกความผิดพลาด</p>
+      </div>
+      <div class="feature-mini">
+        <div class="icon-badge"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19V9M10 19V5M16 19v-7M22 19H2"/></svg></div>
+        <h3>Progress Tracker</h3>
+        <p>ฉลองทุกความก้าวหน้า แม้เป็นก้าวเล็กๆ ก็มีความหมาย</p>
+      </div>
+      <div class="feature-mini">
+        <div class="icon-badge"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 10h.01M12 10h.01M16 10h.01M21 12a9 9 0 1 1-4-7.5"/></svg></div>
+        <h3>Real Stories</h3>
+        <p>เรื่องจริงจากคนที่เคย Relapse มาก่อน คุณไม่ได้อยู่คนเดียว</p>
+      </div>
+      <div class="feature-mini">
+        <div class="icon-badge"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg></div>
+        <h3>Scheduled Follow-up</h3>
+        <p>เราทักไปหาคุณหลังเลิกกะดึก ตามเวลาชีวิตจริงของคุณ</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROGRESS PREVIEW -->
+<section>
+  <div class="wrap">
+    <div class="progress-wrap">
+      <div class="progress-ring">
+        <svg width="140" height="140">
+          <circle cx="70" cy="70" r="58" stroke="#E6ECF5" stroke-width="12" fill="none"/>
+          <circle cx="70" cy="70" r="58" stroke="#5B8DEF" stroke-width="12" fill="none"
+            stroke-dasharray="364" stroke-dashoffset="130" stroke-linecap="round"/>
+        </svg>
+        <div class="center">
+          <div class="num">4</div>
+          <div class="label">วันติดต่อกัน</div>
+        </div>
+      </div>
+      <div class="progress-copy">
+        <h3>ทุกความพยายามมีความหมาย</h3>
+        <p>ไม่ว่าคุณจะเริ่มนับหนึ่งใหม่กี่ครั้ง เราจะเก็บทุกความพยายามของคุณไว้ที่นี่ — ไม่มีตัวเลขไหนที่ "สายเกินไป" ที่จะเริ่มนับ</p>
+        <span class="streak-chip">🌿 กลับมาลองอีกครั้งวันนี้</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- REAL STORIES -->
+<section class="story-section">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">เสียงจากคนที่เคยผ่านจุดนี้</span>
+      <h2>คุณไม่ได้อยู่คนเดียวในเรื่องนี้</h2>
+    </div>
+    <div class="story-grid">
+      <div class="story-card">
+        <span class="story-tag">พนักงานกะดึก</span>
+        <p class="story-quote">"ฉันกลับมาสูบตอนกะดึกหนักๆ สามครั้งแล้ว แต่รอบนี้ฉันไม่ได้เริ่มจากศูนย์ ฉันรู้แล้วว่าตัวกระตุ้นของฉันคือความง่วงตอนตี 3"</p>
+        <p class="story-who">— แนน, 34 ปี</p>
+      </div>
+      <div class="story-card">
+        <span class="story-tag">เลิกได้ 60 วัน</span>
+        <p class="story-quote">"สิ่งที่ช่วยฉันไว้คือไม่มีใครบอกว่าฉันล้มเหลว มีแต่คนถามว่าวันนี้เหนื่อยไหม แค่นั้นก็พอแล้ว"</p>
+        <p class="story-who">— โอ๊ต, 41 ปี</p>
+      </div>
+      <div class="story-card">
+        <span class="story-tag">เพิ่งเริ่มใหม่</span>
+        <p class="story-quote">"ฉันเคยเลิกได้แล้วครั้งหนึ่ง ความเครียดก็ทำให้กลับมาสูบอีก แต่ครั้งนี้ฉันมีประสบการณ์มากกว่าเดิม"</p>
+        <p class="story-who">— จอย, 38 ปี</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER CTA -->
+<section>
+  <div class="wrap">
+    <div class="footer-cta">
+      <h2>พร้อมเริ่มต้นใหม่ไปด้วยกันหรือยัง?</h2>
+      <p>ไม่ต้องสมบูรณ์แบบ แค่พร้อมลองอีกครั้ง เราจะอยู่ตรงนี้ทุกกะดึกที่คุณต้องการเรา</p>
+      <button class="btn btn-primary" onclick="openEmergency()">เริ่มต้นวันนี้</button>
+    </div>
+  </div>
+</section>
+
+<footer class="site-footer">
+  <p>Joy — เพื่อนร่วมทางสำหรับการเริ่มต้นใหม่ · ออกแบบด้วยความเข้าใจ ไม่ตัดสิน</p>
+</footer>
+
+<!-- EMERGENCY OVERLAY -->
+<div class="overlay" id="emergency-overlay">
+  <div class="overlay-card">
+    <span class="eyebrow">โหมดฉุกเฉิน</span>
+    <h3>เราอยู่ตรงนี้กับคุณ</h3>
+    <p>ลองหายใจตามวงกลมนี้สัก 1 นาที — เข้าช้าๆ ตอนวงกลมขยาย ออกช้าๆ ตอนวงกลมหด</p>
+    <div class="breath-circle"></div>
+    <p style="font-size:14px;">ความอยากมักจะผ่านไปภายในไม่กี่นาที คุณผ่านมันมาได้แล้วหลายครั้ง</p>
+    <a href="tel:1600" class="btn btn-primary" style="width:100%; justify-content:center; margin-bottom:10px;">📞 โทรคุยกับ Quitline 1600</a>
+    <button class="overlay-close" onclick="closeEmergency()">ฉันดีขึ้นแล้ว ปิดหน้าต่างนี้</button>
+  </div>
+</div>
+
+<script>
+  // ---------- Emergency overlay ----------
+  function openEmergency(){
+    document.getElementById('emergency-overlay').classList.add('show');
+  }
+  function closeEmergency(){
+    document.getElementById('emergency-overlay').classList.remove('show');
+  }
+  document.getElementById('emergency-overlay').addEventListener('click', function(e){
+    if(e.target === this) closeEmergency();
+  });
+
+  // ---------- Mood check-in ----------
+  const moodReplies = {
+    tired: "งานกะดึกมันหนักจริงๆ นะ พักสายตาสักครู่ แล้วลองพื้นที่พักใจด้านบนดูไหม",
+    stressed: "เข้าใจเลย ความเครียดคือตัวกระตุ้นหลักของหลายคน ลองหายใจลึกๆ กับเรา 1 นาทีก่อนนะ",
+    okay: "ดีแล้วที่วันนี้พอไหว ทุกวันที่ผ่านไปแบบนี้มีความหมายมากกว่าที่คิด",
+    good: "ดีใจกับคุณด้วยนะ วันดีๆ แบบนี้ก็ควรได้รับการเฉลิมฉลองเช่นกัน"
+  };
+  document.querySelectorAll('.mood-btn').forEach(btn=>{
+    btn.addEventListener('click', ()=>{
+      document.querySelectorAll('.mood-btn').forEach(b=>b.classList.remove('active'));
+      btn.classList.add('active');
+      const reply = document.getElementById('mood-reply');
+      reply.textContent = moodReplies[btn.dataset.mood];
+      reply.classList.add('show');
+    });
+  });
+
+  // ---------- Garden of Hope canvas ----------
+  const canvas = document.getElementById('garden-canvas');
+  const ctx = canvas.getContext('2d');
+  const gardenReduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  const palette = {
+    mint:      '#8FD3C1',
+    mintDeep:  '#5FBFA4',
+    blue:      '#5B8DEF',
+    green:     '#4ADE80',
+    orange:    '#FBBF24'
+  };
+  const flowerColors = [palette.blue, palette.orange, palette.mintDeep];
+
+  let bgCanvas, bgCtx;
+
+  // Pre-render the sky / glow / garden-bed once per size — cheap to redraw every frame after
+  function buildBackground(w, h){
+    bgCanvas = document.createElement('canvas');
+    bgCanvas.width = w; bgCanvas.height = h;
+    bgCtx = bgCanvas.getContext('2d');
+
+    const sky = bgCtx.createLinearGradient(0, 0, 0, h);
+    sky.addColorStop(0, '#F6FAFF');
+    sky.addColorStop(0.6, '#F8FAFC');
+    sky.addColorStop(1, '#EEF8F3');
+    bgCtx.fillStyle = sky;
+    bgCtx.fillRect(0, 0, w, h);
+
+    const glowSun = bgCtx.createRadialGradient(w*0.82, h*0.16, 0, w*0.82, h*0.16, w*0.55);
+    glowSun.addColorStop(0, 'rgba(255,244,214,0.42)');
+    glowSun.addColorStop(1, 'rgba(255,244,214,0)');
+    bgCtx.fillStyle = glowSun;
+    bgCtx.fillRect(0, 0, w, h);
+
+    const glowMint = bgCtx.createRadialGradient(w*0.1, h*0.9, 0, w*0.1, h*0.9, w*0.5);
+    glowMint.addColorStop(0, 'rgba(143,211,193,0.24)');
+    glowMint.addColorStop(1, 'rgba(143,211,193,0)');
+    bgCtx.fillStyle = glowMint;
+    bgCtx.fillRect(0, 0, w, h);
+
+    // a few soft floating clouds for depth
+    bgCtx.fillStyle = 'rgba(255,255,255,0.5)';
+    [[w*0.22,h*0.22,26],[w*0.5,h*0.14,20],[w*0.68,h*0.3,16]].forEach(([cx,cy,r])=>{
+      bgCtx.beginPath();
+      bgCtx.ellipse(cx,cy,r,r*0.5,0,0,Math.PI*2);
+      bgCtx.fill();
+    });
+
+    // gentle rolling garden bed along the bottom
+    const groundY = h * 0.86;
+    bgCtx.beginPath();
+    bgCtx.moveTo(0, h);
+    bgCtx.lineTo(0, groundY);
+    for(let x=0; x<=w; x+=16){
+      bgCtx.lineTo(x, groundY + Math.sin(x*0.025)*7);
+    }
+    bgCtx.lineTo(w, h);
+    bgCtx.closePath();
+    const groundGrad = bgCtx.createLinearGradient(0, groundY-10, 0, h);
+    groundGrad.addColorStop(0, 'rgba(143,211,193,0.32)');
+    groundGrad.addColorStop(1, 'rgba(143,211,193,0.10)');
+    bgCtx.fillStyle = groundGrad;
+    bgCtx.fill();
+
+    bgCtx.strokeStyle = 'rgba(91,141,239,0.14)';
+    bgCtx.lineWidth = 1;
+    bgCtx.beginPath();
+    for(let x=0; x<=w; x+=16){
+      const y = groundY + Math.sin(x*0.025)*7;
+      x===0 ? bgCtx.moveTo(x,y) : bgCtx.lineTo(x,y);
+    }
+    bgCtx.stroke();
+
+    drawStarterSprouts(bgCtx, w, groundY);
+  }
+
+  // A handful of small, permanent sprouts baked into the background so
+  // the garden already feels alive before anyone draws in it.
+  function drawStarterSprouts(bgCtx, w, groundY){
+    const spots = [0.10, 0.24, 0.42, 0.63, 0.80, 0.93];
+    spots.forEach((fx, i)=>{
+      const x = w * fx;
+      const y = groundY + Math.sin(x*0.025)*7 - 1;
+      const h2 = 12 + (i%3)*4;
+      bgCtx.save();
+      bgCtx.translate(x, y);
+      // stem
+      bgCtx.strokeStyle = 'rgba(95,191,164,0.55)';
+      bgCtx.lineWidth = 1.6;
+      bgCtx.lineCap = 'round';
+      bgCtx.beginPath();
+      bgCtx.moveTo(0,0);
+      bgCtx.quadraticCurveTo(2,-h2*0.6, 0,-h2);
+      bgCtx.stroke();
+      // two small leaves
+      [[-1,-h2*0.45,-1],[1,-h2*0.75,1]].forEach(([dx,dy,dir])=>{
+        bgCtx.save();
+        bgCtx.translate(dx,dy);
+        bgCtx.rotate(dir*0.9);
+        bgCtx.fillStyle = 'rgba(143,211,193,0.55)';
+        bgCtx.beginPath();
+        bgCtx.moveTo(0,0);
+        bgCtx.bezierCurveTo(4,-3, 8,-1, 9,0);
+        bgCtx.bezierCurveTo(8,2, 4,3, 0,0);
+        bgCtx.fill();
+        bgCtx.restore();
+      });
+      // tiny bud on every other sprout
+      if(i % 2 === 0){
+        const budGrad = bgCtx.createRadialGradient(0,-h2,0,0,-h2,4);
+        budGrad.addColorStop(0, 'rgba(255,255,255,0.9)');
+        budGrad.addColorStop(1, i%4===0 ? 'rgba(91,141,239,0.55)' : 'rgba(251,191,36,0.55)');
+        bgCtx.fillStyle = budGrad;
+        bgCtx.beginPath();
+        bgCtx.arc(0,-h2,3,0,Math.PI*2);
+        bgCtx.fill();
+      }
+      bgCtx.restore();
+    });
+  }
+
+  function resizeCanvas(){
+    const containerWidth = canvas.parentElement.clientWidth;
+    canvas.width = Math.min(containerWidth, 900);
+    canvas.height = Math.max(240, Math.round(canvas.width * 0.36));
+    buildBackground(canvas.width, canvas.height);
+  }
+  resizeCanvas();
+  window.addEventListener('resize', resizeCanvas);
+
+  let elements = [];
+  let isDrawing = false;
+  let lastX, lastY;
+
+  class VineSegment{
+    constructor(x1,y1,x2,y2){
+      this.x1=x1; this.y1=y1; this.x2=x2; this.y2=y2;
+      this.width = 2.2 + Math.random()*1.4;
+      this.life = 1;
+      this.decay = 0.005 + Math.random()*0.003;
+    }
+    update(){ this.life -= this.decay; return this.life > 0; }
+    draw(){
+      ctx.globalAlpha = Math.max(this.life,0) * 0.55;
+      ctx.strokeStyle = palette.mintDeep;
+      ctx.lineWidth = this.width;
+      ctx.lineCap = 'round';
+      ctx.beginPath();
+      ctx.moveTo(this.x1,this.y1);
+      ctx.lineTo(this.x2,this.y2);
+      ctx.stroke();
+    }
+  }
+
+  class Leaf{
+    constructor(x,y,angle){
+      this.x=x; this.y=y;
+      this.angle = angle + (Math.random()*0.6-0.3);
+      this.size = 6 + Math.random()*6;
+      this.driftX = Math.random()*0.4-0.2;
+      this.driftY = -(0.3+Math.random()*0.5);
+      this.sway = Math.random()*Math.PI*2;
+      this.swaySpeed = 0.02+Math.random()*0.02;
+      this.life = 1;
+      this.decay = 0.0032+Math.random()*0.0018;
+      this.color = Math.random()<0.5 ? palette.mint : palette.green;
+      this.scale = 0;
+    }
+    update(){
+      this.x += this.driftX;
+      this.y += this.driftY;
+      this.sway += this.swaySpeed;
+      this.scale = Math.min(this.scale + 0.09, 1);
+      this.life -= this.decay;
+      return this.life > 0;
+    }
+    draw(){
+      ctx.save();
+      ctx.globalAlpha = Math.max(this.life,0);
+      ctx.translate(this.x, this.y);
+      ctx.rotate(this.angle + Math.sin(this.sway)*0.25);
+      ctx.scale(this.scale, this.scale);
+      ctx.fillStyle = this.color;
+      ctx.beginPath();
+      ctx.moveTo(0,0);
+      ctx.bezierCurveTo(this.size*0.7,-this.size*0.7, this.size*1.4,-this.size*0.2, this.size*1.6,0);
+      ctx.bezierCurveTo(this.size*1.4,this.size*0.5, this.size*0.5,this.size*0.7, 0,0);
+      ctx.fill();
+      ctx.strokeStyle = 'rgba(255,255,255,0.4)';
+      ctx.lineWidth = 0.6;
+      ctx.beginPath();
+      ctx.moveTo(0,0);
+      ctx.lineTo(this.size*1.3,0);
+      ctx.stroke();
+      ctx.restore();
+    }
+  }
+
+  class Flower{
+    constructor(x,y){
+      this.x=x; this.y=y;
+      this.size = 5 + Math.random()*4;
+      this.color = flowerColors[Math.floor(Math.random()*flowerColors.length)];
+      this.driftY = -(0.12+Math.random()*0.22);
+      this.sway = Math.random()*Math.PI*2;
+      this.swaySpeed = 0.014+Math.random()*0.014;
+      this.rotation = Math.random()*Math.PI*2;
+      this.scale = 0;
+      this.bloomSpeed = 0.05+Math.random()*0.03;
+      this.holdLife = 1;
+      this.decay = 0.0024+Math.random()*0.0014;
+    }
+    update(){
+      this.y += this.driftY;
+      this.sway += this.swaySpeed;
+      this.x += Math.sin(this.sway)*0.15;
+      if(this.scale < 1){ this.scale = Math.min(this.scale + this.bloomSpeed, 1); }
+      else { this.holdLife -= this.decay; }
+      return this.holdLife > 0;
+    }
+    draw(){
+      ctx.save();
+      ctx.globalAlpha = Math.max(this.holdLife,0);
+      ctx.translate(this.x, this.y);
+      const eased = this.scale*this.scale*(3-2*this.scale);
+      ctx.scale(eased, eased);
+      ctx.rotate(this.rotation);
+      for(let i=0;i<5;i++){
+        ctx.save();
+        ctx.rotate((i*Math.PI*2)/5);
+        ctx.translate(0, -this.size*0.75);
+        const grad = ctx.createRadialGradient(0,0,0,0,0,this.size);
+        grad.addColorStop(0, '#FFFFFF');
+        grad.addColorStop(1, this.color);
+        ctx.fillStyle = grad;
+        ctx.beginPath();
+        ctx.ellipse(0,0,this.size*0.55,this.size*0.85,0,0,Math.PI*2);
+        ctx.fill();
+        ctx.restore();
+      }
+      ctx.fillStyle = palette.orange;
+      ctx.beginPath();
+      ctx.arc(0,0,this.size*0.4,0,Math.PI*2);
+      ctx.fill();
+      ctx.restore();
+    }
+  }
+
+  class Dust{
+    constructor(w,h){
+      this.x = Math.random()*w;
+      this.y = h - Math.random()*h*0.25;
+      this.r = 0.6+Math.random()*1;
+      this.speed = 0.08+Math.random()*0.12;
+      this.opacity = 0.12+Math.random()*0.16;
+      this.sway = Math.random()*Math.PI*2;
+    }
+    update(){
+      this.y -= this.speed;
+      this.sway += 0.01;
+      this.x += Math.sin(this.sway)*0.1;
+      return this.y > -10;
+    }
+    draw(){
+      ctx.globalAlpha = this.opacity;
+      ctx.fillStyle = palette.mint;
+      ctx.beginPath();
+      ctx.arc(this.x,this.y,this.r,0,Math.PI*2);
+      ctx.fill();
+    }
+  }
+
+  function getPos(e){
+    const rect = canvas.getBoundingClientRect();
+    if(e.touches && e.touches[0]){
+      return {x: e.touches[0].clientX - rect.left, y: e.touches[0].clientY - rect.top};
+    }
+    return {x: e.clientX - rect.left, y: e.clientY - rect.top};
+  }
+
+  const gardenPrompt = document.getElementById('garden-prompt');
+  function startDrawing(e){
+    isDrawing = true;
+    const p = getPos(e);
+    lastX = p.x; lastY = p.y;
+    if(gardenPrompt) gardenPrompt.classList.add('hidden');
+  }
+  function drawMove(e){
+    if(!isDrawing) return;
+    const p = getPos(e);
+    const angle = Math.atan2(p.y-lastY, p.x-lastX);
+    elements.push(new VineSegment(lastX,lastY,p.x,p.y));
+    if(Math.random() < 0.55){
+      elements.push(new Leaf(p.x + (Math.random()*10-5), p.y + (Math.random()*10-5), angle));
+    }
+    if(Math.random() < 0.09){
+      elements.push(new Flower(p.x + (Math.random()*8-4), p.y + (Math.random()*8-4)));
+    }
+    if(elements.length > 280) elements.splice(0, elements.length-280);
+    lastX = p.x; lastY = p.y;
+  }
+  function stopDrawing(){ isDrawing = false; }
+
+  canvas.addEventListener('mousedown', startDrawing);
+  canvas.addEventListener('mousemove', drawMove);
+  canvas.addEventListener('mouseup', stopDrawing);
+  canvas.addEventListener('mouseout', stopDrawing);
+  canvas.addEventListener('touchstart', (e)=>{ e.preventDefault(); startDrawing(e); }, {passive:false});
+  canvas.addEventListener('touchmove', (e)=>{ e.preventDefault(); drawMove(e); }, {passive:false});
+  canvas.addEventListener('touchend', (e)=>{ e.preventDefault(); stopDrawing(); }, {passive:false});
+
+  function clearGarden(){
+    elements = [];
+    if(gardenPrompt) gardenPrompt.classList.remove('hidden');
+  }
+  window.clearGarden = clearGarden;
+
+  let dustTimer = 0;
+  function animate(){
+    ctx.clearRect(0,0,canvas.width,canvas.height);
+    ctx.drawImage(bgCanvas,0,0);
+
+    if(!gardenReduceMotion){
+      dustTimer++;
+      if(dustTimer > 55 && elements.filter(e=>e instanceof Dust).length < 12){
+        elements.push(new Dust(canvas.width, canvas.height));
+        dustTimer = 0;
+      }
+    }
+
+    for(let i=elements.length-1;i>=0;i--){
+      const alive = elements[i].update();
+      elements[i].draw();
+      if(!alive) elements.splice(i,1);
+    }
+    ctx.globalAlpha = 1;
+    requestAnimationFrame(animate);
+  }
+  animate();
+</script>
+
+</body>
+</html>
